@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orchestration Preview — Two Requests, Two Paths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E2238;
+    --bg2:#0A1B2D;
+    --panel:#142F4A;
+    --panel2:#0F2740;
+    --line:#2C4D6E;
+    --line-soft:#1E3A57;
+    --text:#EAF3FB;
+    --muted:#85A2BE;
+    --control:#57D9C8;
+    --compute:#F2A65A;
+    --brain:#C792EA;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top, rgba(87,217,200,0.06), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding:36px 20px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--control);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(26px,4vw,38px);
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.6;
+    max-width:620px;
+    margin:0 0 28px;
+  }
+
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .tabs{display:flex;gap:8px;background:var(--panel2);padding:5px;border-radius:10px;border:1px solid var(--line-soft);}
+  .tab{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--muted);
+    background:transparent;
+    border:none;
+    padding:9px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .tab:hover{color:var(--text);}
+  .tab.active{background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);}
+  .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;}
+  .tab[data-scenario="simple"] .dot{background:var(--control);}
+  .tab[data-scenario="complex"] .dot{background:var(--compute);}
+
+  .replay-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    background:var(--panel2);
+    border:1px solid var(--line-soft);
+    padding:9px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .replay-btn:hover{color:var(--text);border-color:var(--line);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-left:auto;font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  button:focus-visible, .tab:focus-visible{outline:2px solid var(--brain);outline-offset:3px;}
+
+  .io-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  @media (max-width:680px){ .io-row{grid-template-columns:1fr;} }
+  .io-box{
+    background:var(--panel2);
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .io-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+  .io-text{font-size:14.5px;line-height:1.5;}
+  .io-box.request .io-text{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--text);}
+  .io-box.response .io-text{color:var(--muted);font-style:italic;transition:opacity .3s ease;}
+  .io-box.response .io-text.filled{color:var(--text);font-style:normal;}
+  .io-stats{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--control);margin-top:8px;opacity:0;transition:opacity .3s ease;}
+  .io-stats.visible{opacity:1;}
+
+  .stage{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  @media (min-width:980px){ .stage{grid-template-columns:1.55fr 1fr;} }
+
+  .diagram-panel{
+    background:var(--panel2);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:10px;
+    background-image:
+      linear-gradient(rgba(44,77,110,0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(44,77,110,0.22) 1px, transparent 1px);
+    background-size:26px 26px;
+    overflow:hidden;
+  }
+  .diagram-panel svg{width:100%;height:auto;display:block;}
+
+  .edge{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .25s ease, filter .25s ease;}
+  .edge.active.edge-control{stroke:var(--control);filter:drop-shadow(0 0 6px rgba(87,217,200,0.55));}
+  .edge.active.edge-compute{stroke:var(--compute);filter:drop-shadow(0 0 6px rgba(242,166,90,0.55));}
+  .edge.active.edge-brain{stroke:var(--brain);filter:drop-shadow(0 0 6px rgba(199,146,234,0.55));}
+
+  .node-rect{fill:var(--panel);stroke:var(--line);stroke-width:1.4;transition:all .25s ease;}
+  .node.control .node-rect{stroke-dasharray:5 3;}
+  .node-rect.active{stroke-width:2.2;}
+  .node.control .node-rect.active{stroke:var(--control);fill:var(--control);fill-opacity:0.14;filter:drop-shadow(0 0 9px rgba(87,217,200,0.45));}
+  .node.compute .node-rect.active{stroke:var(--compute);fill:var(--compute);fill-opacity:0.14;filter:drop-shadow(0 0 9px rgba(242,166,90,0.45));}
+  .node.brain .node-rect.active{stroke:var(--brain);fill:var(--brain);fill-opacity:0.14;filter:drop-shadow(0 0 9px rgba(199,146,234,0.45));}
+
+  .node-label{font-family:'Space Grotesk',sans-serif;font-weight:600;fill:var(--text);text-anchor:middle;}
+  .node-caption{font-family:'IBM Plex Mono',monospace;fill:var(--muted);text-anchor:middle;}
+
+  .log-panel{
+    background:var(--panel2);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    min-height:280px;
+  }
+  .log-title{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+  .log-body{
+    flex:1;
+    overflow-y:auto;
+    max-height:560px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    line-height:1.7;
+  }
+  .log-line{display:flex;gap:10px;opacity:0;animation:fadeIn .35s ease forwards;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}
+  .log-time{color:var(--brain);flex-shrink:0;}
+  .log-msg{color:var(--text);}
+  .log-placeholder{color:var(--muted);font-style:italic;}
+
+  .figcap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.05em;margin-top:14px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">AI Orchestration — Workflow Preview</div>
+  <h1>Two requests, two very different paths</h1>
+  <p class="subtitle">A simulation of how a request would move through the system once built — no live models involved. Pick a scenario to watch it happen, step by step.</p>
+
+  <div class="controls">
+    <div class="tabs">
+      <button class="tab active" data-scenario="simple"><span class="dot"></span>Simple request</button>
+      <button class="tab" data-scenario="complex"><span class="dot"></span>Complex request</button>
+    </div>
+    <button class="replay-btn" id="replayBtn">↻ Replay</button>
+    <div class="legend">
+      <span><i style="background:var(--control)"></i>Control plane</span>
+      <span><i style="background:var(--brain)"></i>Orchestration brain</span>
+      <span><i style="background:var(--compute)"></i>Model calls</span>
+    </div>
+  </div>
+
+  <div class="io-row">
+    <div class="io-box request">
+      <div class="io-label">Client sends</div>
+      <div class="io-text" id="requestText">—</div>
+    </div>
+    <div class="io-box response">
+      <div class="io-label">Client receives</div>
+      <div class="io-text" id="responseText">Run a scenario to see the response.</div>
+      <div class="io-stats" id="responseStats"></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="diagram-panel">
+      <svg viewBox="0 0 1100 900" xmlns="http://www.w3.org/2000/svg">
+        <!-- EDGES -->
+        <path id="p-in" class="edge edge-control" d="M550,80 L550,120"/>
+        <path id="p-assess-in" class="edge edge-brain" d="M550,180 L550,230"/>
+        <path id="p-branch-simple" class="edge edge-brain" d="M550,290 L550,330 L250,330 L250,382"/>
+        <path id="p-branch-complex" class="edge edge-brain" d="M550,290 L550,330 L820,330 L820,382"/>
+        <path id="p-router-fast" class="edge edge-compute" d="M250,438 L250,492"/>
+        <path id="p-fanout-a" class="edge edge-compute" d="M820,438 L820,455 L630,455 L630,492"/>
+        <path id="p-fanout-b" class="edge edge-compute" d="M820,438 L820,492"/>
+        <path id="p-fanout-c" class="edge edge-compute" d="M820,438 L820,455 L1010,455 L1010,492"/>
+        <path id="p-fast-out" class="edge edge-control" d="M250,548 L250,650 L550,650 L550,710"/>
+        <path id="p-a-synth" class="edge edge-brain" d="M630,548 L630,570 L820,570 L820,602"/>
+        <path id="p-b-synth" class="edge edge-brain" d="M820,548 L820,602"/>
+        <path id="p-c-synth" class="edge edge-brain" d="M1010,548 L1010,570 L820,570 L820,602"/>
+        <path id="p-synth-out" class="edge edge-control" d="M820,658 L820,680 L550,680 L550,710"/>
+        <path id="p-out-client" class="edge edge-control" d="M550,770 L550,810"/>
+
+        <!-- NODES -->
+        <g class="node control" id="node-client-req" transform="translate(470,20)">
+          <rect class="node-rect" width="160" height="60" rx="8"/>
+          <text class="node-label" x="80" y="26" font-size="17">Caller</text>
+          <text class="node-caption" x="80" y="44" font-size="11">sends a request</text>
+          <title>Caller — sends the original request</title>
+        </g>
+
+        <g class="node control" id="node-service-in" transform="translate(470,120)">
+          <rect class="node-rect" width="160" height="60" rx="8"/>
+          <text class="node-label" x="80" y="26" font-size="17">API layer</text>
+          <text class="node-caption" x="80" y="44" font-size="11">auth + validate</text>
+          <title>API layer — authenticates and validates the request</title>
+        </g>
+
+        <g class="node brain" id="node-assess" transform="translate(470,230)">
+          <rect class="node-rect" width="160" height="60" rx="8"/>
+          <text class="node-label" x="80" y="26" font-size="17">Assessor</text>
+          <text class="node-caption" x="80" y="44" font-size="11">rates task difficulty</text>
+          <title>Assessor — decides if this is simple or hard</title>
+        </g>
+
+        <g class="node brain" id="node-router" transform="translate(180,382)">
+          <rect class="node-rect" width="140" height="56" rx="8"/>
+          <text class="node-label" x="70" y="24" font-size="15">Router</text>
+          <text class="node-caption" x="70" y="41" font-size="10.5">picks fastest model</text>
+          <title>Router — picks the single fastest capable model</title>
+        </g>
+
+        <g class="node brain" id="node-fanout" transform="translate(750,382)">
+          <rect class="node-rect" width="140" height="56" rx="8"/>
+          <text class="node-label" x="70" y="24" font-size="15">Coordinator</text>
+          <text class="node-caption" x="70" y="41" font-size="10.5">fans out to N models</text>
+          <title>Coordinator — sends the task to several models in parallel</title>
+        </g>
+
+        <g class="node compute" id="node-fast-model" transform="translate(185,492)">
+          <rect class="node-rect" width="130" height="56" rx="8"/>
+          <text class="node-label" x="65" y="24" font-size="14.5">Model</text>
+          <text class="node-caption" x="65" y="41" font-size="10.5">fast, low-cost</text>
+          <title>The single fastest model handling this request alone</title>
+        </g>
+
+        <g class="node compute" id="node-model-a" transform="translate(565,492)">
+          <rect class="node-rect" width="130" height="56" rx="8"/>
+          <text class="node-label" x="65" y="24" font-size="14.5">Model A</text>
+          <text class="node-caption" x="65" y="41" font-size="10.5">candidate response</text>
+          <title>Model A — one of several candidates</title>
+        </g>
+
+        <g class="node compute" id="node-model-b" transform="translate(755,492)">
+          <rect class="node-rect" width="130" height="56" rx="8"/>
+          <text class="node-label" x="65" y="24" font-size="14.5">Model B</text>
+          <text class="node-caption" x="65" y="41" font-size="10.5">candidate response</text>
+          <title>Model B — one of several candidates</title>
+        </g>
+
+        <g class="node compute" id="node-model-c" transform="translate(945,492)">
+          <rect class="node-rect" width="130" height="56" rx="8"/>
+          <text class="node-label" x="65" y="24" font-size="14.5">Model C</text>
+          <text class="node-caption" x="65" y="41" font-size="10.5">candidate response</text>
+          <title>Model C — one of several candidates</title>
+        </g>
+
+        <g class="node brain" id="node-synth" transform="translate(750,602)">
+          <rect class="node-rect" width="140" height="56" rx="8"/>
+          <text class="node-label" x="70" y="24" font-size="15">Synthesizer</text>
+          <text class="node-caption" x="70" y="41" font-size="10.5">merges into one answer</text>
+          <title>Synthesizer — merges candidates into a single best answer</title>
+        </g>
+
+        <g class="node control" id="node-service-out" transform="translate(470,710)">
+          <rect class="node-rect" width="160" height="60" rx="8"/>
+          <text class="node-label" x="80" y="26" font-size="17">API layer</text>
+          <text class="node-caption" x="80" y="44" font-size="11">formats response</text>
+          <title>API layer — formats the final result</title>
+        </g>
+
+        <g class="node control" id="node-client-res" transform="translate(470,810)">
+          <rect class="node-rect" width="160" height="60" rx="8"/>
+          <text class="node-label" x="80" y="26" font-size="17">Caller</text>
+          <text class="node-caption" x="80" y="44" font-size="11">receives final answer</text>
+          <title>Caller — receives the final answer</title>
+        </g>
+
+        <g id="pulses"></g>
+      </svg>
+      <div class="figcap">FIG. 1 — REQUEST LIFECYCLE, SIMULATED</div>
+    </div>
+
+    <div class="log-panel">
+      <div class="log-title">Event log</div>
+      <div class="log-body" id="logBody">
+        <div class="log-placeholder">Pick a scenario above to watch the request move through the system.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let RUN_TOKEN = 0;
+
+  const SIMPLE = { request: '"What\'s the capital of Senegal?"' };
+  const COMPLEX = { request: '"Draft a go-to-market strategy comparing three pricing models, weighing risk and projected revenue for each."' };
+
+  const requestEl = document.getElementById('requestText');
+  const responseEl = document.getElementById('responseText');
+  const statsEl = document.getElementById('responseStats');
+  const logBody = document.getElementById('logBody');
+  const svg = document.querySelector('.diagram-panel svg');
+  const pulseGroup = document.getElementById('pulses');
+
+  function categoryColor(pathEl){
+    if(pathEl.classList.contains('edge-control')) return '#57D9C8';
+    if(pathEl.classList.contains('edge-compute')) return '#F2A65A';
+    if(pathEl.classList.contains('edge-brain')) return '#C792EA';
+    return '#8FA8C2';
+  }
+
+  function activateNode(id){
+    const g = document.getElementById(id);
+    if(g) g.querySelector('.node-rect').classList.add('active');
+  }
+
+  function resetAll(){
+    document.querySelectorAll('.edge.active').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('.node-rect.active').forEach(el=>el.classList.remove('active'));
+    pulseGroup.innerHTML = '';
+    logBody.innerHTML = '';
+    statsEl.classList.remove('visible');
+    responseEl.classList.remove('filled');
+    responseEl.textContent = 'Run a scenario to see the response.';
+  }
+
+  function addLog(time, msg){
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = '<span class="log-time">'+time+'</span><span class="log-msg">'+msg+'</span>';
+    logBody.appendChild(line);
+    logBody.scrollTop = logBody.scrollHeight;
+  }
+
+  function wait(ms){
+    return new Promise(res => reducedMotion ? res() : setTimeout(res, ms));
+  }
+
+  function animatePulse(pathId, duration){
+    const myRun = RUN_TOKEN;
+    return new Promise(resolve => {
+      const pathEl = document.getElementById(pathId);
+      pathEl.classList.add('active');
+
+      if(reducedMotion){ resolve(); return; }
+
+      const color = categoryColor(pathEl);
+      const len = pathEl.getTotalLength();
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('r','6');
+      dot.setAttribute('fill', color);
+      dot.style.filter = 'drop-shadow(0 0 5px '+color+')';
+      pulseGroup.appendChild(dot);
+
+      const start = performance.now();
+      function frame(now){
+        if(myRun !== RUN_TOKEN){ dot.remove(); return; }
+        const t = Math.min((now-start)/duration, 1);
+        const pt = pathEl.getPointAtLength(t*len);
+        dot.setAttribute('cx', pt.x);
+        dot.setAttribute('cy', pt.y);
+        if(t < 1){ requestAnimationFrame(frame); }
+        else { dot.remove(); resolve(); }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function stale(myRun){ return myRun !== RUN_TOKEN; }
+
+  function showSummary(statsText, responseLabel){
+    responseEl.textContent = responseLabel;
+    responseEl.classList.add('filled');
+    statsEl.textContent = statsText;
+    statsEl.classList.add('visible');
+  }
+
+  async function runSimple(){
+    RUN_TOKEN++;
+    const myRun = RUN_TOKEN;
+    resetAll();
+    requestEl.textContent = SIMPLE.request;
+
+    await animatePulse('p-in', 500); if(stale(myRun)) return;
+    activateNode('node-service-in'); addLog('00:00','Request received by the API layer');
+
+    await animatePulse('p-assess-in', 500); if(stale(myRun)) return;
+    activateNode('node-assess'); addLog('00:01','Assessor rates complexity: LOW');
+
+    await animatePulse('p-branch-simple', 550); if(stale(myRun)) return;
+    activateNode('node-router'); addLog('00:02','Router selects the single fastest model');
+
+    await animatePulse('p-router-fast', 750); if(stale(myRun)) return;
+    activateNode('node-fast-model'); addLog('00:02','Model generating response…');
+
+    await animatePulse('p-fast-out', 500); if(stale(myRun)) return;
+    activateNode('node-service-out'); addLog('00:04','API layer formats the response');
+
+    await animatePulse('p-out-client', 450); if(stale(myRun)) return;
+    activateNode('node-client-res'); addLog('00:05','Done — response delivered to caller');
+
+    showSummary('1 model call · ~0.9s simulated latency', 'Single-model answer, returned directly.');
+  }
+
+  async function runComplex(){
+    RUN_TOKEN++;
+    const myRun = RUN_TOKEN;
+    resetAll();
+    requestEl.textContent = COMPLEX.request;
+
+    await animatePulse('p-in', 500); if(stale(myRun)) return;
+    activateNode('node-service-in'); addLog('00:00','Request received by the API layer');
+
+    await animatePulse('p-assess-in', 500); if(stale(myRun)) return;
+    activateNode('node-assess'); addLog('00:01','Assessor rates complexity: HIGH — multi-part reasoning detected');
+
+    await animatePulse('p-branch-complex', 550); if(stale(myRun)) return;
+    activateNode('node-fanout'); addLog('00:02','Coordinator fans out to 3 models in parallel');
+
+    await Promise.all([
+      animatePulse('p-fanout-a', 700).then(()=>{ if(stale(myRun)) return; activateNode('node-model-a'); addLog('00:03','Model A: candidate ready (0.7s)'); }),
+      animatePulse('p-fanout-b', 1000).then(()=>{ if(stale(myRun)) return; activateNode('node-model-b'); addLog('00:04','Model B: candidate ready (1.0s)'); }),
+      animatePulse('p-fanout-c', 1300).then(()=>{ if(stale(myRun)) return; activateNode('node-model-c'); addLog('00:05','Model C: candidate ready (1.3s) — slowest, sets the pace'); }),
+    ]);
+    if(stale(myRun)) return;
+
+    await Promise.all([
+      animatePulse('p-a-synth', 400),
+      animatePulse('p-b-synth', 400),
+      animatePulse('p-c-synth', 400),
+    ]);
+    if(stale(myRun)) return;
+    activateNode('node-synth'); addLog('00:06','Synthesizer merging 3 candidate responses');
+
+    await wait(650); if(stale(myRun)) return;
+    addLog('00:07','Synthesizer weighed strengths of each, composed final answer');
+
+    await animatePulse('p-synth-out', 500); if(stale(myRun)) return;
+    activateNode('node-service-out'); addLog('00:08','API layer formats the final response');
+
+    await animatePulse('p-out-client', 450); if(stale(myRun)) return;
+    activateNode('node-client-res'); addLog('00:09','Done — response delivered to caller');
+
+    showSummary('4 model calls · ~3.6s simulated latency — driven by the slowest of 3, plus synthesis', 'Synthesized answer — merged from 3 independent responses.');
+  }
+
+  const runners = { simple: runSimple, complex: runComplex };
+  let current = 'simple';
+
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      current = btn.dataset.scenario;
+      runners[current]();
+    });
+  });
+
+  document.getElementById('replayBtn').addEventListener('click', ()=> runners[current]());
+
+  // autoplay the simple scenario shortly after load
+  setTimeout(()=> runners[current](), 500);
+})();
+</script>
+</body>
+</html>

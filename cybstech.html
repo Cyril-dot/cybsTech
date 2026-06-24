@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybs Tech — Engineering Digital Excellence</title>
+<meta name="description" content="Cybs Tech designs, develops, and deploys cutting-edge software solutions — custom software, web & mobile apps, AI, cloud, and enterprise systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --primary:#2563EB;
+  --secondary:#7C3AED;
+  --accent:#06B6D4;
+  --bg:#050816;
+  --bg-soft:#080B1A;
+  --surface:#111827;
+  --surface-2:#161E2E;
+  --border:rgba(148,163,184,.14);
+  --text:#FFFFFF;
+  --text-soft:#94A3B8;
+  --text-dim:#64748B;
+  --radius:18px;
+  --grad-1:linear-gradient(135deg,var(--primary),var(--secondary));
+  --grad-2:linear-gradient(135deg,var(--accent),var(--primary));
+  --grad-mesh:radial-gradient(at 20% 0%, rgba(124,58,237,.35) 0, transparent 50%),radial-gradient(at 80% 10%, rgba(37,99,235,.30) 0, transparent 50%),radial-gradient(at 60% 80%, rgba(6,182,212,.20) 0, transparent 50%);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --shadow-glow:0 0 60px rgba(37,99,235,.25);
+}
+[data-theme="light"]{
+  --bg:#F4F6FB; --bg-soft:#ECEFF7; --surface:#FFFFFF; --surface-2:#F1F3F9;
+  --border:rgba(15,23,42,.10); --text:#0B1220; --text-soft:#4B5568; --text-dim:#7B8696;
+  --shadow-glow:0 0 60px rgba(37,99,235,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; transition:background .4s,color .4s;
+}
+img,svg{display:block;max-width:100%;}
+.material-symbols-outlined{
+  font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;
+  font-size:22px;line-height:1;display:inline-flex;vertical-align:middle;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+ul{list-style:none;}
+.container{max-width:1280px;margin:0 auto;padding:0 28px;}
+section{position:relative;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;line-height:1.12;}
+.eyebrow{
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);display:inline-flex;align-items:center;gap:9px;font-weight:500;margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(6,182,212,.18);}
+.section-head{max-width:680px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(30px,4vw,46px);margin-bottom:16px;}
+.section-head p{color:var(--text-soft);font-size:17px;line-height:1.6;}
+.center{margin-left:auto;margin-right:auto;text-align:center;}
+.grad-text{background:var(--grad-1);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+/* ---- buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;
+  font-weight:600;font-size:14.5px;transition:.25s; white-space:nowrap;
+}
+.btn-primary{background:var(--grad-1);color:#fff;box-shadow:0 8px 28px rgba(37,99,235,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,99,235,.45);}
+.btn-ghost{border:1px solid var(--border);color:var(--text);backdrop-filter:blur(8px);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:10px 18px;font-size:13px;}
+
+/* ---- glass ---- */
+.glass{
+  background:rgba(17,24,39,.55); border:1px solid var(--border);
+  backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:var(--radius);
+}
+[data-theme="light"] .glass{background:rgba(255,255,255,.7);}
+
+/* ================= LOADER ================= */
+#loader{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:26px;transition:opacity .6s ease, visibility .6s;overflow:hidden;
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-stage{position:relative;width:140px;height:140px;display:flex;align-items:center;justify-content:center;}
+.loader-spin{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--accent), var(--primary), var(--secondary), transparent 78%);
+  animation:loaderspin 1.1s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+}
+.loader-spin.s2{inset:18px;animation:loaderspin 1.6s linear infinite reverse;opacity:.6;
+  background:conic-gradient(from 90deg, var(--primary), transparent 60%);}
+.loader-ring-static{position:absolute;inset:9px;border-radius:50%;border:1px dashed var(--border);}
+.loader-core{
+  width:78px;height:78px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 50px rgba(37,99,235,.55);animation:loaderpulse 1.8s ease-in-out infinite;position:relative;z-index:2;
+}
+.loader-core span{font-family:var(--font-display);color:#fff;font-weight:700;font-size:22px;}
+@keyframes loaderspin{to{transform:rotate(360deg);}}
+@keyframes loaderpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.loader-text{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.loader-mark{font-family:var(--font-display);font-size:14px;letter-spacing:.32em;color:var(--text-soft);}
+.loader-pct{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--accent);min-width:48px;text-align:center;}
+.loader-status{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--text-dim);height:14px;}
+
+/* ================= NAV ================= */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:500;padding:18px 0;transition:.3s;
+}
+header.scrolled{background:rgba(5,8,22,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+[data-theme="light"] header.scrolled{background:rgba(244,246,251,.78);}
+nav{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--grad-1);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:sheen 4s infinite;}
+@keyframes sheen{60%{transform:translateX(120%);}100%{transform:translateX(120%);}}
+.nav-links{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:var(--text-soft);}
+.nav-links a{transition:.2s;position:relative;}
+.nav-links a:hover{color:var(--text);}
+.nav-actions{display:flex;align-items:center;gap:14px;}
+.theme-toggle{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.theme-toggle:hover{border-color:var(--accent);}
+.burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);align-items:center;justify-content:center;}
+.burger span{display:block;width:18px;height:1.5px;background:var(--text);position:relative;}
+.burger span::before,.burger span::after{content:'';position:absolute;width:18px;height:1.5px;background:var(--text);left:0;}
+.burger span::before{top:-6px;}.burger span::after{top:6px;}
+
+.mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-soft);
+  border-left:1px solid var(--border);z-index:600;transition:right .35s ease;padding:90px 30px;display:flex;flex-direction:column;gap:26px;}
+.mobile-menu.open{right:0;}
+.mobile-menu a{font-size:18px;font-weight:600;}
+.menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:550;opacity:0;visibility:hidden;transition:.3s;}
+.menu-overlay.open{opacity:1;visibility:visible;}
+
+/* ================= HERO ================= */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;padding-bottom:80px;position:relative;}
+.hero-bg{position:absolute;inset:0;background:var(--grad-mesh);z-index:0;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,black,transparent);z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:float 9s ease-in-out infinite;}
+.orb1{width:340px;height:340px;background:var(--primary);top:8%;right:6%;}
+.orb2{width:260px;height:260px;background:var(--secondary);bottom:6%;left:2%;animation-delay:2s;}
+.orb3{width:200px;height:200px;background:var(--accent);top:55%;right:30%;animation-delay:4s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-26px) scale(1.05);}}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--accent);opacity:.7;animation:rise linear infinite;}
+@keyframes rise{from{transform:translateY(0);opacity:0;}10%{opacity:.8;}to{transform:translateY(-700px);opacity:0;}}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;}
+.hero-copy h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:22px;}
+.hero-copy h1 .line2{display:block;}
+.hero-copy p{color:var(--text-soft);font-size:18px;line-height:1.65;max-width:520px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:54px;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:560px;}
+.stat-num{font-family:var(--font-display);font-size:26px;font-weight:700;background:var(--grad-2);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-label{font-size:12px;color:var(--text-dim);margin-top:4px;letter-spacing:.02em;}
+
+/* hero visual : floating core */
+.hero-visual{position:relative;height:480px;display:flex;align-items:center;justify-content:center;}
+.core-ring{position:absolute;border:1px solid var(--border);border-radius:50%;}
+.core-ring.r1{width:420px;height:420px;animation:spin 30s linear infinite;}
+.core-ring.r2{width:330px;height:330px;border-style:dashed;animation:spin 40s linear infinite reverse;}
+.core-ring.r3{width:240px;height:240px;animation:spin 22s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.core-node{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);}
+.core-center{
+  width:150px;height:150px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 90px rgba(37,99,235,.55);position:relative;z-index:2;animation:pulse 3.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.core-center span{font-family:var(--font-display);color:#fff;font-weight:700;font-size:15px;letter-spacing:.05em;}
+.floating-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12.5px;font-weight:600;font-family:var(--font-mono);animation:bob 4.5s ease-in-out infinite;}
+.floating-chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.chip1{top:6%;left:0;animation-delay:.2s;}
+.chip2{bottom:10%;right:0;animation-delay:1.2s;}
+.chip3{top:46%;right:-4%;animation-delay:2s;}
+
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-dim);font-size:11px;font-family:var(--font-mono);letter-spacing:.15em;z-index:2;}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:scrolld 2s infinite;}
+@keyframes scrolld{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+
+/* ================= REVEAL ================= */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ================= LOGOS STRIP ================= */
+.logos-strip{padding:36px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.logos-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:var(--text-dim);font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;}
+
+/* ================= PRODUCTS ================= */
+.products{padding:130px 0;background:linear-gradient(180deg,transparent,rgba(124,58,237,.05),transparent);}
+.product-row{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center;padding:60px 0;border-bottom:1px solid var(--border);}
+.product-row:last-child{border-bottom:none;}
+.product-row.rev{grid-template-columns:1.05fr .95fr;}
+.product-row.rev .product-info{order:2;}
+.product-row.rev .product-visual{order:1;}
+.product-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;color:var(--text-dim);margin-bottom:14px;}
+.product-info h3{font-size:30px;margin-bottom:6px;}
+.product-info .sub{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:16px;}
+.product-info p.desc{color:var(--text-soft);font-size:15.5px;line-height:1.65;margin-bottom:22px;max-width:440px;}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:28px;max-width:440px;}
+.feat-list li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text-soft);}
+.feat-list li i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.product-cta{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* device mockups */
+.device-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px;}
+.laptop{width:100%;max-width:480px;}
+.laptop-screen{background:#0A0E1A;border-radius:12px 12px 0 0;border:8px solid #1B2333;border-bottom:none;padding:0;overflow:hidden;box-shadow:var(--shadow-glow);}
+.laptop-base{height:14px;background:linear-gradient(180deg,#1B2333,#10141F);border-radius:0 0 10px 10px;position:relative;}
+.laptop-base::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:60px;height:4px;background:#0A0E1A;border-radius:0 0 4px 4px;}
+
+.dash{font-family:var(--font-mono);font-size:10px;color:var(--text-soft);background:#0A0E1A;}
+.dash-top{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(148,163,184,.08);}
+.dash-top i{width:7px;height:7px;border-radius:50%;}
+.dash-top .d1{background:#FF5F57;}.dash-top .d2{background:#FEBC2E;}.dash-top .d3{background:#28C840;}
+.dash-top span{margin-left:8px;color:var(--text-dim);}
+.dash-body{display:grid;grid-template-columns:60px 1fr;min-height:240px;}
+.dash-side{background:#0D1220;padding:14px 8px;display:flex;flex-direction:column;gap:14px;border-right:1px solid rgba(148,163,184,.08);}
+.dash-side .dot{width:18px;height:18px;border-radius:6px;background:rgba(148,163,184,.12);}
+.dash-side .dot.active{background:var(--grad-1);}
+.dash-main{padding:14px;}
+.dash-row{display:flex;gap:9px;margin-bottom:10px;}
+.kpi{flex:1;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.09);border-radius:8px;padding:9px 10px;}
+.kpi .v{color:#fff;font-size:13px;font-weight:600;font-family:var(--font-body);}
+.kpi .l{font-size:8.5px;color:var(--text-dim);margin-top:2px;}
+.chart-box{background:rgba(148,163,184,.05);border:1px solid rgba(148,163,184,.08);border-radius:8px;padding:10px;height:108px;display:flex;align-items:flex-end;gap:5px;}
+.chart-box b{flex:1;background:var(--grad-2);border-radius:3px 3px 0 0;opacity:.85;}
+.chart-line{height:80px;}
+.table-mini{margin-top:9px;display:flex;flex-direction:column;gap:5px;}
+.table-mini div{display:flex;justify-content:space-between;padding:5px 8px;background:rgba(148,163,184,.04);border-radius:5px;font-size:8.5px;}
+
+.tablet{width:230px;border:7px solid #1B2333;border-radius:18px;box-shadow:var(--shadow-glow);}
+.phone{width:150px;border:6px solid #1B2333;border-radius:24px;box-shadow:var(--shadow-glow);position:relative;}
+.phone::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;background:#1B2333;border-radius:3px;z-index:2;}
+.phone .dash-body{min-height:280px;grid-template-columns:1fr;}
+.phone .dash-side{display:none;}
+.stacked-devices{display:flex;align-items:flex-end;gap:18px;justify-content:center;}
+
+/* AI chat mockup */
+.chat-mock{padding:14px;}
+.chat-bubble{max-width:80%;padding:8px 11px;border-radius:10px;margin-bottom:8px;font-size:9.5px;line-height:1.4;}
+.chat-bubble.bot{background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.1);}
+.chat-bubble.user{background:var(--grad-1);color:#fff;margin-left:auto;}
+.chat-typing{display:flex;gap:3px;padding:8px 11px;width:fit-content;background:rgba(148,163,184,.08);border-radius:10px;}
+.chat-typing i{width:4px;height:4px;border-radius:50%;background:var(--text-dim);animation:typingdot 1.2s infinite;}
+.chat-typing i:nth-child(2){animation-delay:.2s;}.chat-typing i:nth-child(3){animation-delay:.4s;}
+@keyframes typingdot{0%,60%,100%{opacity:.3;}30%{opacity:1;}}
+
+/* ================= GALLERY ================= */
+.gallery{padding:120px 0;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.gallery-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:.3s;}
+.gallery-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+.gallery-card .gthumb{height:170px;position:relative;overflow:hidden;}
+.gallery-card .ginfo{padding:18px;}
+.gallery-card h4{font-size:15px;margin-bottom:4px;}
+.gallery-card p{font-size:12.5px;color:var(--text-dim);margin-bottom:14px;}
+.gcard-actions{display:flex;gap:8px;}
+.ghover{position:absolute;inset:0;background:rgba(5,8,22,.78);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transition:.3s;}
+.gallery-card:hover .ghover{opacity:1;}
+
+/* ================= SERVICES ================= */
+.services{padding:130px 0;}
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.svc-card{padding:26px 22px;transition:.3s;}
+.svc-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 40px rgba(6,182,212,.12);}
+.svc-icon{width:46px;height:46px;border-radius:11px;background:var(--grad-1);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.svc-card h4{font-size:15.5px;margin-bottom:8px;}
+.svc-card p{font-size:13px;color:var(--text-dim);line-height:1.55;}
+
+/* ================= ABOUT ================= */
+.about{padding:130px 0;}
+.about-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:90px;}
+.mvv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.mvv-card{padding:24px;}
+.mvv-card .tag{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:10px;display:block;}
+.mvv-card p{font-size:14px;color:var(--text-soft);line-height:1.6;}
+.values-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:90px;}
+.value-pill{padding:22px 16px;text-align:center;}
+.value-pill .vn{font-family:var(--font-mono);color:var(--text-dim);font-size:11px;margin-bottom:8px;}
+.value-pill h5{font-size:14.5px;}
+.timeline{display:flex;gap:0;position:relative;margin-bottom:90px;overflow-x:auto;padding-bottom:10px;}
+.tl-item{flex:1;min-width:160px;position:relative;padding:30px 18px 0;text-align:center;}
+.tl-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--border);}
+.tl-item.active::before{background:var(--grad-1);}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--surface-2);border:2px solid var(--border);position:absolute;top:-5px;left:50%;transform:translateX(-50%);}
+.tl-item.active .tl-dot{background:var(--accent);border-color:var(--accent);}
+.tl-year{font-family:var(--font-mono);color:var(--accent);font-size:13px;margin-top:18px;}
+.tl-item h5{font-size:15px;margin:6px 0 4px;}
+.tl-item p{font-size:12px;color:var(--text-dim);}
+.office-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.office-tile{height:160px;border-radius:14px;}
+
+/* ================= PROCESS ================= */
+.process{padding:130px 0;background:linear-gradient(180deg,transparent,rgba(37,99,235,.05),transparent);}
+.process-track{position:relative;}
+.process-line{position:absolute;left:34px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),var(--accent));}
+.proc-step{display:flex;gap:26px;padding:26px 0;position:relative;}
+.proc-num{width:68px;height:68px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:18px;flex-shrink:0;position:relative;z-index:1;color:var(--text-soft);transition:.4s;}
+.proc-step.in .proc-num{background:var(--grad-1);color:#fff;border-color:transparent;box-shadow:0 0 24px rgba(37,99,235,.4);}
+.proc-content h4{font-size:18px;margin-bottom:5px;}
+.proc-content p{font-size:14px;color:var(--text-dim);max-width:520px;}
+
+/* ================= TECH ================= */
+.tech{padding:130px 0;}
+.tech-cat{margin-bottom:46px;}
+.tech-cat-label{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:.12em;margin-bottom:16px;display:block;}
+.tech-cards{display:flex;gap:14px;flex-wrap:wrap;}
+.tech-card{padding:14px 20px;display:flex;align-items:center;gap:10px;transition:.25s;font-weight:600;font-size:14px;}
+.tech-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.tech-dot{width:8px;height:8px;border-radius:50%;background:var(--grad-2);}
+
+/* ================= TESTIMONIALS ================= */
+.testi{padding:130px 0;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.testi-card{padding:28px;}
+.testi-stars{color:var(--accent);font-size:14px;margin-bottom:16px;letter-spacing:2px;}
+.testi-card p.quote{font-size:14.5px;color:var(--text-soft);line-height:1.65;margin-bottom:24px;}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;}
+.testi-person .name{font-size:14px;font-weight:600;}
+.testi-person .role{font-size:12px;color:var(--text-dim);}
+
+/* ================= PRICING ================= */
+.pricing{padding:130px 0;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;}
+.price-card{padding:34px 28px;position:relative;}
+.price-card.feat{border:1px solid var(--accent);box-shadow:0 0 50px rgba(6,182,212,.18);transform:translateY(-10px);}
+.price-badge{position:absolute;top:-13px;right:28px;background:var(--grad-2);color:#04222b;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;font-family:var(--font-mono);}
+.price-card h3{font-size:18px;margin-bottom:6px;}
+.price-card .ptag{font-size:13px;color:var(--text-dim);margin-bottom:22px;}
+.price-amt{font-family:var(--font-display);font-size:36px;font-weight:700;margin-bottom:4px;}
+.price-amt span{font-size:14px;color:var(--text-dim);font-weight:400;font-family:var(--font-body);}
+.price-feat{margin:26px 0;display:flex;flex-direction:column;gap:11px;}
+.price-feat li{display:flex;gap:9px;font-size:13.5px;color:var(--text-soft);align-items:flex-start;}
+.price-feat li i{color:var(--accent);font-size:13px;margin-top:1px;}
+
+/* ================= CONTACT ================= */
+.contact{padding:130px 0;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;}
+.contact-info-card{padding:30px;margin-bottom:18px;}
+.contact-info-card .label{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px;display:block;}
+.contact-info-card p{font-size:14.5px;color:var(--text-soft);}
+.contact-info-card p a{color:var(--text-soft);transition:.2s;}
+.contact-info-card p a:hover{color:var(--accent);}
+.map-box{height:160px;border-radius:14px;position:relative;overflow:hidden;margin-top:18px;}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;background:#1FAA59;color:#fff;padding:13px 22px;border-radius:12px;font-weight:600;font-size:14px;margin-top:8px;}
+.form-card{padding:36px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:12.5px;color:var(--text-dim);font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{
+  background:rgba(148,163,184,.06);border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+  color:var(--text);font-size:14px;font-family:inherit;transition:.2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);background:rgba(148,163,184,.1);}
+.form-error{font-size:11.5px;color:#F87171;min-height:14px;}
+.form-group.has-error input,.form-group.has-error textarea{border-color:#F87171;}
+
+/* ================= FOOTER ================= */
+footer{padding:80px 0 30px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;margin-bottom:60px;}
+.footer-brand p{color:var(--text-dim);font-size:13.5px;line-height:1.6;margin:16px 0 20px;max-width:280px;}
+.social-row{display:flex;gap:10px;}
+.social-row a{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;}
+.social-row a:hover{border-color:var(--accent);color:var(--accent);}
+.footer-col h5{font-size:13px;margin-bottom:18px;color:var(--text-soft);letter-spacing:.04em;}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col ul a{font-size:13.5px;color:var(--text-dim);}
+.footer-col ul a:hover{color:var(--accent);}
+.newsletter-row{display:flex;gap:8px;margin-top:14px;}
+.newsletter-row input{flex:1;background:rgba(148,163,184,.06);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:13px;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);flex-wrap:wrap;gap:12px;}
+
+/* ---- modal ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,4,12,.75);backdrop-filter:blur(6px);z-index:800;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s;padding:24px;}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal-box{max-width:520px;width:100%;padding:34px;position:relative;}
+.modal-close{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.modal-box h3{font-size:22px;margin-bottom:10px;}
+.modal-box p{color:var(--text-soft);font-size:14.5px;line-height:1.6;margin-bottom:22px;}
+
+/* ---- toast ---- */
+.toast{position:fixed;bottom:26px;right:26px;z-index:900;padding:15px 20px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;transform:translateY(120%);opacity:0;transition:.4s;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast i{color:#34D399;}
+
+/* ---- back to top ---- */
+.to-top{position:fixed;bottom:26px;left:26px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:300;opacity:0;visibility:hidden;transition:.3s;}
+.to-top.show{opacity:1;visibility:visible;}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{height:340px;order:-1;}
+  .svc-grid{grid-template-columns:repeat(3,1fr);}
+  .product-row,.product-row.rev{grid-template-columns:1fr;}
+  .product-row.rev .product-info{order:1;}
+  .product-row.rev .product-visual{order:2;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .about-top{grid-template-columns:1fr;}
+  .values-row{grid-template-columns:repeat(3,1fr);}
+  .office-grid{grid-template-columns:repeat(2,1fr);}
+  .pricing-grid,.testi-grid{grid-template-columns:1fr;}
+  .price-card.feat{transform:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media (max-width:680px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:1fr;}
+  .values-row{grid-template-columns:repeat(2,1fr);}
+  .office-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="loader">
+  <div class="loader-stage">
+    <div class="loader-spin"></div>
+    <div class="loader-spin s2"></div>
+    <div class="loader-ring-static"></div>
+    <div class="loader-core"><span>C</span></div>
+  </div>
+  <div class="loader-text">
+    <div class="loader-mark">CYBS TECH</div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+    <div class="loader-status" id="loaderStatus">Initializing systems</div>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo"><span class="logo-mark">C</span> Cybs Tech</a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="material-symbols-outlined" id="themeIcon" style="font-size:20px">dark_mode</span></button>
+        <a href="#contact" class="btn btn-primary btn-sm" style="display:none" id="navCta">Start a Project</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products">Products</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#process">Process</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary" style="margin-top:10px;justify-content:center">Start a Project</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div id="particles"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Software Engineering &amp; Digital Solutions</span>
+        <h1>Transforming Ideas Into <span class="grad-text">Powerful Digital Solutions</span></h1>
+        <p>Cybs Tech designs, develops, and deploys cutting-edge software solutions that help businesses innovate, scale, and succeed.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a Project <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></a>
+          <a href="#contact" class="btn btn-ghost"><span class="material-symbols-outlined" style="font-size:18px">calendar_month</span> Book Consultation</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num" data-count="150" data-suffix="+">0</div><div class="stat-label">Projects Completed</div></div>
+          <div><div class="stat-num" data-count="80" data-suffix="+">0</div><div class="stat-label">Clients Served</div></div>
+          <div><div class="stat-num" data-count="99" data-suffix="%">0</div><div class="stat-label">Client Satisfaction</div></div>
+          <div><div class="stat-num" data-count="24" data-suffix="/7">0</div><div class="stat-label">Support Available</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="core-ring r1"></div>
+        <div class="core-ring r2"></div>
+        <div class="core-ring r3"></div>
+        <div class="core-center"><span>CYBS&nbsp;OS</span></div>
+        <div class="floating-chip glass chip1"><i></i>Build Passing</div>
+        <div class="floating-chip glass chip2"><i></i>API Latency 42ms</div>
+        <div class="floating-chip glass chip3"><i></i>AI Engine Active</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><div class="line"></div></div>
+</section>
+
+<div class="logos-strip">
+  <div class="container">
+    <div class="logos-row">
+      <span>TRUSTED ACROSS FINTECH</span><span>HEALTHCARE</span><span>RETAIL &amp; POS</span><span>EDUCATION</span><span>LOGISTICS</span><span>ENTERPRISE</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Products</span>
+      <h2>Software we've built, shipped, and run in production</h2>
+      <p>Five platforms born from real client problems — now powering operations across industries. Explore live previews below.</p>
+    </div>
+
+    <!-- Product 1: Cybs ERP -->
+    <div class="product-row reveal">
+      <div class="product-info">
+        <span class="product-tag">// 01 — BUSINESS MANAGEMENT</span>
+        <h3>Cybs ERP</h3>
+        <div class="sub">Run your entire business from one dashboard</div>
+        <p class="desc">A unified business management platform that connects inventory, people, and finance — built for operators who want one source of truth.</p>
+        <ul class="feat-list">
+          <li><i></i>Inventory Management</li><li><i></i>Employee Management</li>
+          <li><i></i>Accounting</li><li><i></i>Reporting Dashboard</li>
+        </ul>
+        <div class="product-cta">
+          <button class="btn btn-primary btn-sm" onclick="openDemo('Cybs ERP')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs ERP — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="device-stage">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="dash">
+                <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>app.cybstech.com/erp</span></div>
+                <div class="dash-body">
+                  <div class="dash-side"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                  <div class="dash-main">
+                    <div class="dash-row">
+                      <div class="kpi"><div class="v">$842K</div><div class="l">REVENUE MTD</div></div>
+                      <div class="kpi"><div class="v">1,204</div><div class="l">SKUs IN STOCK</div></div>
+                      <div class="kpi"><div class="v">38</div><div class="l">STAFF ACTIVE</div></div>
+                    </div>
+                    <div class="chart-box">
+                      <b style="height:40%"></b><b style="height:65%"></b><b style="height:50%"></b><b style="height:80%"></b><b style="height:55%"></b><b style="height:90%"></b><b style="height:70%"></b><b style="height:60%"></b>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2: Cybs POS -->
+    <div class="product-row rev reveal">
+      <div class="product-info">
+        <span class="product-tag">// 02 — RETAIL &amp; HOSPITALITY</span>
+        <h3>Cybs POS</h3>
+        <div class="sub">A modern point of sale, built for speed</div>
+        <p class="desc">Fast checkout, live stock sync, and analytics that update in real time — designed for cashiers first, managers second.</p>
+        <ul class="feat-list">
+          <li><i></i>Sales Tracking</li><li><i></i>Receipt Generation</li>
+          <li><i></i>Stock Management</li><li><i></i>Analytics</li>
+        </ul>
+        <div class="product-cta">
+          <button class="btn btn-primary btn-sm" onclick="openDemo('Cybs POS')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs POS — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="device-stage">
+          <div class="stacked-devices">
+            <div class="tablet">
+              <div class="dash">
+                <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>POS · Till 02</span></div>
+                <div class="dash-body" style="grid-template-columns:1fr">
+                  <div class="dash-main">
+                    <div class="table-mini">
+                      <div><span>Espresso x2</span><span>$8.00</span></div>
+                      <div><span>Croissant x1</span><span>$3.50</span></div>
+                      <div><span>Iced Latte x1</span><span>$4.75</span></div>
+                    </div>
+                    <div class="dash-row" style="margin-top:10px"><div class="kpi"><div class="v">$16.25</div><div class="l">TOTAL DUE</div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3: Cybs Health -->
+    <div class="product-row reveal">
+      <div class="product-info">
+        <span class="product-tag">// 03 — HEALTHCARE</span>
+        <h3>Cybs Health</h3>
+        <div class="sub">Patient care, organized end to end</div>
+        <p class="desc">From intake to billing, Cybs Health keeps clinical teams and front-desk staff working from the same accurate patient record.</p>
+        <ul class="feat-list">
+          <li><i></i>Patient Records</li><li><i></i>Appointments</li>
+          <li><i></i>Billing</li><li><i></i>Medical Reports</li>
+        </ul>
+        <div class="product-cta">
+          <button class="btn btn-primary btn-sm" onclick="openDemo('Cybs Health')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs Health — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="device-stage">
+          <div class="stacked-devices">
+            <div class="laptop" style="max-width:340px">
+              <div class="laptop-screen">
+                <div class="dash">
+                  <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>cybshealth.app</span></div>
+                  <div class="dash-body">
+                    <div class="dash-side"><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+                    <div class="dash-main">
+                      <div class="table-mini">
+                        <div><span>J. Mensah · 9:00am</span><span style="color:#34D399">Checked-in</span></div>
+                        <div><span>A. Owusu · 9:30am</span><span style="color:#FBBF24">Waiting</span></div>
+                        <div><span>K. Boateng · 10:15am</span><span style="color:var(--text-dim)">Scheduled</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="phone">
+              <div class="dash">
+                <div class="dash-top"><span style="margin-left:0">9:41</span></div>
+                <div class="dash-body">
+                  <div class="dash-main">
+                    <div class="kpi" style="margin-bottom:8px"><div class="v">Next visit</div><div class="l">TUE · 10:15 AM</div></div>
+                    <div class="table-mini">
+                      <div><span>Heart rate</span><span>72bpm</span></div>
+                      <div><span>BP</span><span>118/76</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4: Cybs Learn -->
+    <div class="product-row rev reveal">
+      <div class="product-info">
+        <span class="product-tag">// 04 — EDUCATION</span>
+        <h3>Cybs Learn</h3>
+        <div class="sub">Courses, exams, and certificates — in one portal</div>
+        <p class="desc">A learning management system that gives instructors clear control and students a dashboard they'll actually want to open.</p>
+        <ul class="feat-list">
+          <li><i></i>Online Courses</li><li><i></i>Exams</li>
+          <li><i></i>Certificates</li><li><i></i>Student Dashboard</li>
+        </ul>
+        <div class="product-cta">
+          <button class="btn btn-primary btn-sm" onclick="openDemo('Cybs Learn')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs Learn — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="device-stage">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="dash">
+                <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>learn.cybstech.com</span></div>
+                <div class="dash-body">
+                  <div class="dash-side"><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+                  <div class="dash-main">
+                    <div class="dash-row">
+                      <div class="kpi"><div class="v">76%</div><div class="l">COURSE PROGRESS</div></div>
+                      <div class="kpi"><div class="v">4</div><div class="l">CERTS EARNED</div></div>
+                    </div>
+                    <div class="chart-box chart-line">
+                      <svg viewBox="0 0 200 60" style="width:100%;height:100%" preserveAspectRatio="none">
+                        <polyline points="0,50 30,40 60,42 90,20 120,28 150,10 180,15 200,5" fill="none" stroke="var(--accent)" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5: Cybs AI -->
+    <div class="product-row reveal">
+      <div class="product-info">
+        <span class="product-tag">// 05 — AI &amp; AUTOMATION</span>
+        <h3>Cybs AI</h3>
+        <div class="sub">An AI assistant that works your business, not just your inbox</div>
+        <p class="desc">Cybs AI automates repetitive workflows, answers customers, and surfaces insights from data your team already has.</p>
+        <ul class="feat-list">
+          <li><i></i>Automation</li><li><i></i>Analytics</li>
+          <li><i></i>Customer Support</li><li><i></i>Smart Insights</li>
+        </ul>
+        <div class="product-cta">
+          <button class="btn btn-primary btn-sm" onclick="openDemo('Cybs AI')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs AI — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="device-stage">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="dash">
+                <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>ai.cybstech.com</span></div>
+                <div class="dash-body" style="grid-template-columns:1fr 130px">
+                  <div class="chat-mock dash-main">
+                    <div class="chat-bubble bot">Hi! I can see refunds are up 12% this week. Want me to flag the top reasons?</div>
+                    <div class="chat-bubble user">Yes, summarize.</div>
+                    <div class="chat-typing"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="dash-main" style="border-left:1px solid rgba(148,163,184,.08)">
+                    <div class="kpi" style="margin-bottom:8px"><div class="v">+12%</div><div class="l">REFUND RATE</div></div>
+                    <div class="kpi"><div class="v">3.2K</div><div class="l">TICKETS AUTO-CLOSED</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Product Preview Gallery</span>
+      <h2>Real interfaces, deployed and in daily use</h2>
+      <p>A closer look at how our products feel across laptop, desktop, tablet, and mobile.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card glass reveal">
+        <div class="gthumb">
+          <div class="dash" style="height:100%">
+            <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>erp.cybstech.com</span></div>
+            <div class="dash-body"><div class="dash-side"><div class="dot active"></div><div class="dot"></div></div>
+              <div class="dash-main"><div class="chart-box"><b style="height:50%"></b><b style="height:70%"></b><b style="height:40%"></b><b style="height:85%"></b></div></div></div>
+          </div>
+          <div class="ghover"><button class="btn btn-primary btn-sm" onclick="openDemo('Cybs ERP')"><span class="material-symbols-outlined" style="font-size:16px">open_in_full</span> Expand</button></div>
+        </div>
+        <div class="ginfo"><h4>Cybs ERP — Desktop</h4><p>Full reporting dashboard view</p>
+          <div class="gcard-actions"><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs ERP')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs ERP — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button></div>
+        </div>
+      </div>
+      <div class="gallery-card glass reveal">
+        <div class="gthumb">
+          <div class="dash" style="height:100%">
+            <div class="dash-top"><span style="margin-left:0">9:41</span></div>
+            <div class="dash-body" style="grid-template-columns:1fr"><div class="dash-main"><div class="table-mini"><div><span>Espresso</span><span>$4.00</span></div><div><span>Croissant</span><span>$3.50</span></div></div></div></div>
+          </div>
+          <div class="ghover"><button class="btn btn-primary btn-sm" onclick="openDemo('Cybs POS')"><span class="material-symbols-outlined" style="font-size:16px">open_in_full</span> Expand</button></div>
+        </div>
+        <div class="ginfo"><h4>Cybs POS — Mobile</h4><p>Cashier checkout flow</p>
+          <div class="gcard-actions"><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs POS')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs POS — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button></div>
+        </div>
+      </div>
+      <div class="gallery-card glass reveal">
+        <div class="gthumb">
+          <div class="dash" style="height:100%">
+            <div class="dash-top"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>health.app</span></div>
+            <div class="dash-body"><div class="dash-side"><div class="dot"></div><div class="dot active"></div></div>
+              <div class="dash-main"><div class="table-mini"><div><span>J. Mensah</span><span style="color:#34D399">In room</span></div><div><span>A. Owusu</span><span style="color:#FBBF24">Waiting</span></div></div></div></div>
+          </div>
+          <div class="ghover"><button class="btn btn-primary btn-sm" onclick="openDemo('Cybs Health')"><span class="material-symbols-outlined" style="font-size:16px">open_in_full</span> Expand</button></div>
+        </div>
+        <div class="ginfo"><h4>Cybs Health — Tablet</h4><p>Front-desk queue view</p>
+          <div class="gcard-actions"><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs Health')"><span class="material-symbols-outlined" style="font-size:16px">play_circle</span> Live Demo</button><button class="btn btn-ghost btn-sm" onclick="openDemo('Cybs Health — Case Study')"><span class="material-symbols-outlined" style="font-size:16px">description</span> Case Study</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Everything you need to ship and scale software</h2>
+      <p>From a first prototype to enterprise-grade infrastructure — one team, end to end.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">terminal</span></div><h4>Software Development</h4><p>Custom software built for business growth.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">public</span></div><h4>Web Development</h4><p>Responsive and scalable web platforms.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">smartphone</span></div><h4>Mobile App Development</h4><p>Android and iOS applications.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">apartment</span></div><h4>Enterprise Systems</h4><p>Large-scale business solutions.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">cloud</span></div><h4>Cloud Services</h4><p>Secure and scalable infrastructure.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">smart_toy</span></div><h4>AI Development</h4><p>Machine learning and automation systems.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">api</span></div><h4>API Development</h4><p>Powerful integrations.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">shield</span></div><h4>Cybersecurity</h4><p>Protection against digital threats.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">palette</span></div><h4>UI/UX Design</h4><p>Beautiful user experiences.</p></div>
+      <div class="svc-card glass reveal"><div class="svc-icon"><span class="material-symbols-outlined" style="color:#fff">explore</span></div><h4>IT Consulting</h4><p>Technology strategy and guidance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-top">
+      <div class="reveal">
+        <span class="eyebrow">About Cybs Tech</span>
+        <h2>Engineering teams that build like it's their own product</h2>
+        <p style="color:var(--text-soft);font-size:16px;line-height:1.7;margin-top:18px;max-width:480px;">We're a software engineering and digital solutions company. Since day one we've paired senior engineers with every client, because software that runs a real business deserves more than a template.</p>
+      </div>
+      <div class="mvv-grid reveal">
+        <div class="mvv-card glass"><span class="tag">MISSION</span><p>To engineer dependable, scalable software that helps businesses move faster and operate smarter.</p></div>
+        <div class="mvv-card glass"><span class="tag">VISION</span><p>To be the engineering partner of choice for businesses building the future through software.</p></div>
+      </div>
+    </div>
+
+    <div class="section-head center reveal" style="margin:0 auto 40px">
+      <span class="eyebrow center" style="justify-content:center;width:100%">Core Values</span>
+      <h2>What guides every build</h2>
+    </div>
+    <div class="values-row reveal">
+      <div class="value-pill glass"><div class="vn">01</div><h5>Innovation</h5></div>
+      <div class="value-pill glass"><div class="vn">02</div><h5>Integrity</h5></div>
+      <div class="value-pill glass"><div class="vn">03</div><h5>Excellence</h5></div>
+      <div class="value-pill glass"><div class="vn">04</div><h5>Collaboration</h5></div>
+      <div class="value-pill glass"><div class="vn">05</div><h5>Customer Success</h5></div>
+    </div>
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Growth Timeline</span>
+      <h2>From a small studio to a full engineering company</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item active"><div class="tl-dot"></div><div class="tl-year">2019</div><h5>Founded</h5><p>Cybs Tech opens its first studio</p></div>
+      <div class="tl-item active"><div class="tl-dot"></div><div class="tl-year">2021</div><h5>10+ Clients</h5><p>First enterprise contracts signed</p></div>
+      <div class="tl-item active"><div class="tl-dot"></div><div class="tl-year">2022</div><h5>Cybs ERP Launched</h5><p>Our first in-house product ships</p></div>
+      <div class="tl-item active"><div class="tl-dot"></div><div class="tl-year">2024</div><h5>AI Division</h5><p>Cybs AI division established</p></div>
+      <div class="tl-item active"><div class="tl-dot"></div><div class="tl-year">2026</div><h5>150+ Projects</h5><p>Operating across 5 industries</p></div>
+    </div>
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Inside Cybs Tech</span>
+      <h2>Where the team builds</h2>
+    </div>
+    <div class="office-grid reveal">
+      <div class="office-tile glass" style="background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(124,58,237,.15))"></div>
+      <div class="office-tile glass" style="background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(37,99,235,.12))"></div>
+      <div class="office-tile glass" style="background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(6,182,212,.12))"></div>
+      <div class="office-tile glass" style="background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(124,58,237,.22))"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Development Process</span>
+      <h2>A clear path from idea to a live product</h2>
+      <p>Seven stages, repeated on every engagement — so you always know what's happening and what's next.</p>
+    </div>
+    <div class="process-track">
+      <div class="process-line"></div>
+      <div class="proc-step reveal"><div class="proc-num">01</div><div class="proc-content"><h4>Discovery</h4><p>We learn your business, your users, and the problem worth solving.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">02</div><div class="proc-content"><h4>Planning</h4><p>Scope, architecture, and timeline are mapped before a line of code is written.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">03</div><div class="proc-content"><h4>Design</h4><p>Wireframes and UI design turn the plan into something you can see and react to.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">04</div><div class="proc-content"><h4>Development</h4><p>Engineers build in short cycles, with progress visible the whole way through.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">05</div><div class="proc-content"><h4>Testing</h4><p>QA, security checks, and performance testing before anything ships.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">06</div><div class="proc-content"><h4>Deployment</h4><p>We launch with a rollout plan, monitoring, and zero surprises.</p></div></div>
+      <div class="proc-step reveal"><div class="proc-num">07</div><div class="proc-content"><h4>Maintenance</h4><p>Ongoing support keeps your software fast, secure, and current.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH ================= -->
+<section class="tech" id="tech">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Technology Stack</span>
+      <h2>Tools chosen for reliability, not trend</h2>
+    </div>
+    <div class="tech-cat reveal">
+      <span class="tech-cat-label">FRONTEND</span>
+      <div class="tech-cards">
+        <div class="tech-card glass"><span class="tech-dot"></span>React</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Next.js</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Vue</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Flutter</div>
+      </div>
+    </div>
+    <div class="tech-cat reveal">
+      <span class="tech-cat-label">BACKEND</span>
+      <div class="tech-cards">
+        <div class="tech-card glass"><span class="tech-dot"></span>Node.js</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Python</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Java</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>.NET</div>
+      </div>
+    </div>
+    <div class="tech-cat reveal">
+      <span class="tech-cat-label">DATABASES</span>
+      <div class="tech-cards">
+        <div class="tech-card glass"><span class="tech-dot"></span>PostgreSQL</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>MySQL</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>MongoDB</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Firebase</div>
+      </div>
+    </div>
+    <div class="tech-cat reveal">
+      <span class="tech-cat-label">CLOUD</span>
+      <div class="tech-cards">
+        <div class="tech-card glass"><span class="tech-dot"></span>AWS</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Azure</div>
+        <div class="tech-card glass"><span class="tech-dot"></span>Google Cloud</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testi" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Testimonials</span>
+      <h2>What clients say after launch</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card glass reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">Cybs ERP replaced four spreadsheets and two part-time bookkeepers. The reporting dashboard alone paid for the project in under a year.</p>
+        <div class="testi-person"><div class="avatar">NK</div><div><div class="name">Nana Kwame</div><div class="role">Operations Director, Accra Retail Group</div></div></div>
+      </div>
+      <div class="testi-card glass reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">The POS rollout across 6 stores took two weeks with almost no downtime. Support has been fast every time we've needed it.</p>
+        <div class="testi-person"><div class="avatar">AB</div><div><div class="name">Ama Boateng</div><div class="role">Founder, Brew &amp; Bean Cafés</div></div></div>
+      </div>
+      <div class="testi-card glass reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">Cybs Health gave our clinic a real patient record system for the first time. Billing errors dropped almost overnight.</p>
+        <div class="testi-person"><div class="avatar">DO</div><div><div class="name">Dr. David Owusu</div><div class="role">Medical Director, Riverside Clinic</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto">
+      <span class="eyebrow" style="justify-content:center;width:100%">Pricing</span>
+      <h2>Plans that scale with your project</h2>
+      <p style="margin-left:auto;margin-right:auto">Every engagement starts with a scoping call — these tiers are a starting point, not a final quote.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card glass reveal">
+        <h3>Starter</h3><div class="ptag">For startups validating an idea</div>
+        <div class="price-amt">From GHS.2,500<span> / project</span></div>
+        <ul class="price-feat">
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>1 platform (web or mobile)</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Core feature set</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>UI/UX design included</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>30 days post-launch support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center">Contact Sales</a>
+      </div>
+      <div class="price-card glass feat reveal">
+        <div class="price-badge">MOST POPULAR</div>
+        <h3>Business</h3><div class="ptag">For growing companies scaling up</div>
+        <div class="price-amt">From GHS.8,500<span> / project</span></div>
+        <ul class="price-feat">
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Web + mobile platforms</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>API &amp; third-party integrations</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Cloud infrastructure setup</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>90 days post-launch support</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Dedicated project manager</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Contact Sales</a>
+      </div>
+      <div class="price-card glass reveal">
+        <h3>Enterprise</h3><div class="ptag">For large organizations</div>
+        <div class="price-amt">Custom<span> pricing</span></div>
+        <ul class="price-feat">
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Full enterprise architecture</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Security &amp; compliance review</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>SLA-backed support</li>
+          <li><i class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">check_circle</i>Dedicated engineering pod</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Tell us what you're building</h2>
+      <p>Share a few details and a project lead will respond within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-card glass" style="display:flex;gap:16px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="color:var(--accent);font-size:26px">mail</span>
+          <div><span class="label">EMAIL</span><p><a href="mailto:chuksottih@gmail.com">chuksottih@gmail.com</a></p></div>
+        </div>
+        <div class="contact-info-card glass" style="display:flex;gap:16px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="color:var(--accent);font-size:26px">call</span>
+          <div><span class="label">PHONE</span><p><a href="tel:+233536064739">+233 53 606 4739</a></p></div>
+        </div>
+        <div class="contact-info-card glass">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="material-symbols-outlined" style="color:var(--accent);font-size:26px">location_on</span>
+            <div><span class="label">OFFICE</span><p>Airport City, Accra, Ghana</p></div>
+          </div>
+          <div class="map-box glass" style="background-image:linear-gradient(135deg,rgba(37,99,235,.25),rgba(6,182,212,.15));display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-family:var(--font-mono);font-size:12px;">MAP — AIRPORT CITY, ACCRA</div>
+          <a href="https://wa.me/233536064739" target="_blank" class="whatsapp-btn"><span class="material-symbols-outlined" style="font-size:19px">chat</span> Chat on WhatsApp · 0536 064 739</a>
+        </div>
+      </div>
+      <form class="form-card glass reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" name="fullName" required><span class="form-error"></span></div>
+          <div class="form-group"><label>Company Name</label><input type="text" name="company"><span class="form-error"></span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" name="email" required><span class="form-error"></span></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="phone"><span class="form-error"></span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Service Required</label>
+            <select name="service" required>
+              <option value="">Select a service</option>
+              <option>Custom Software Development</option><option>Web Application Development</option>
+              <option>Mobile Application Development</option><option>AI Solutions</option>
+              <option>Cloud Solutions</option><option>Cybersecurity Services</option><option>Other</option>
+            </select><span class="form-error"></span>
+          </div>
+          <div class="form-group"><label>Project Budget</label>
+            <select name="budget">
+              <option value="">Select a range</option>
+              <option>Under GHS. 5,000</option><option>GHS. 5,000 – GHS. 15,000</option><option>GHS. 15,000 – GHS. 50,000</option><option>GHS. 50,000+</option>
+            </select><span class="form-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full"><label>Project Description</label><textarea name="description" rows="4" required placeholder="Tell us about your project..."></textarea><span class="form-error"></span></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">send</span> Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><span class="logo-mark">C</span> Cybs Tech</a>
+        <p>Engineering digital excellence — custom software, AI, and cloud solutions for businesses building the future.</p>
+        <div class="social-row">
+          <a href="#" aria-label="LinkedIn"><span class="material-symbols-outlined" style="font-size:17px">work</span></a>
+          <a href="#" aria-label="X / Twitter"><span class="material-symbols-outlined" style="font-size:17px">tag</span></a>
+          <a href="#" aria-label="GitHub"><span class="material-symbols-outlined" style="font-size:17px">code</span></a>
+          <a href="#" aria-label="Instagram"><span class="material-symbols-outlined" style="font-size:17px">photo_camera</span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul><li><a href="#products">Products</a></li><li><a href="#about">About Us</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul><li><a href="#services">Software Development</a></li><li><a href="#services">AI Solutions</a></li><li><a href="#services">Cloud Solutions</a></li><li><a href="#services">Cybersecurity</a></li><li><a href="#services">UI/UX Design</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Newsletter</h5>
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:6px">Product updates, no spam.</p>
+        <div class="newsletter-row"><input type="email" placeholder="you@email.com" id="newsletterInput"><button class="btn btn-primary btn-sm" onclick="subscribeNewsletter()"><span class="material-symbols-outlined" style="font-size:16px">mail</span> Join</button></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cybs Tech. All rights reserved.</span>
+      <span>Engineering Digital Excellence.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box glass">
+    <button class="modal-close" onclick="closeDemo()"><span class="material-symbols-outlined" style="font-size:18px">close</span></button>
+    <h3 id="modalTitle">Product Demo</h3>
+    <p id="modalText">This is a preview build. In the production version, this opens a full interactive walkthrough of the product.</p>
+    <a href="#contact" class="btn btn-primary" onclick="closeDemo()" style="width:100%;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">lock_open</span> Request Full Access</a>
+  </div>
+</div>
+
+<div class="toast glass" id="toast"><i class="material-symbols-outlined" style="font-size:18px;color:#34D399">check_circle</i><span id="toastText">Message sent successfully.</span></div>
+<button class="to-top glass" id="toTop" aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+<script>
+/* ---------- loader ---------- */
+(function(){
+  const pctEl=document.getElementById('loaderPct');
+  const statusEl=document.getElementById('loaderStatus');
+  const statuses=['Initializing systems','Compiling interface','Connecting services','Securing connection','Almost ready'];
+  let pct=0;
+  const tick=setInterval(()=>{
+    pct+=Math.random()*9+3;
+    if(pct>=100){pct=100;}
+    pctEl.textContent=Math.floor(pct)+'%';
+    statusEl.textContent=statuses[Math.min(statuses.length-1,Math.floor((pct/100)*statuses.length))];
+    if(pct>=100) clearInterval(tick);
+  },110);
+  window.addEventListener('load',()=>{
+    setTimeout(()=>{
+      pct=100; pctEl.textContent='100%'; statusEl.textContent='Ready';
+      setTimeout(()=>document.getElementById('loader').classList.add('hide'),350);
+    },900);
+  });
+})();
+
+/* ---------- theme toggle ---------- */
+const themeBtn=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+themeBtn.addEventListener('click',()=>{
+  const body=document.body;
+  const next = body.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  body.setAttribute('data-theme',next);
+  themeIcon.textContent = next==='dark' ? 'dark_mode' : 'light_mode';
+});
+
+/* ---------- header scroll state ---------- */
+const header=document.getElementById('siteHeader');
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  header.classList.toggle('scrolled', y>20);
+  toTop.classList.toggle('show', y>600);
+});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- mobile menu ---------- */
+const burger=document.getElementById('burgerBtn'),menu=document.getElementById('mobileMenu'),overlay=document.getElementById('menuOverlay');
+function toggleMenu(open){ menu.classList.toggle('open',open); overlay.classList.toggle('open',open); }
+burger.addEventListener('click',()=>toggleMenu(!menu.classList.contains('open')));
+overlay.addEventListener('click',()=>toggleMenu(false));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+
+/* ---------- particles ---------- */
+const pWrap=document.getElementById('particles');
+for(let i=0;i<26;i++){
+  const p=document.createElement('div'); p.className='particle';
+  p.style.left=Math.random()*100+'%'; p.style.bottom='-10px';
+  p.style.animationDuration=(6+Math.random()*8)+'s';
+  p.style.animationDelay=(Math.random()*8)+'s';
+  pWrap.appendChild(p);
+}
+
+/* ---------- core ring nodes ---------- */
+document.querySelectorAll('.core-ring').forEach((ring,i)=>{
+  for(let n=0;n<3;n++){
+    const dot=document.createElement('div'); dot.className='core-node';
+    const angle=(360/3)*n + i*40;
+    dot.style.top='50%'; dot.style.left='50%';
+    dot.style.transform=`rotate(${angle}deg) translate(${ring.offsetWidth/2 || 150}px) `;
+    ring.appendChild(dot);
+  }
+});
+
+/* ---------- scroll reveal ---------- */
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------- animated counters ---------- */
+const counters=document.querySelectorAll('.stat-num');
+const counterIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target, target=parseInt(el.dataset.count), suffix=el.dataset.suffix||'';
+      let cur=0; const step=Math.max(1,Math.ceil(target/60));
+      const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=cur+suffix; },24);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.4});
+counters.forEach(c=>counterIO.observe(c));
+
+/* ---------- process steps highlight ---------- */
+const steps=document.querySelectorAll('.proc-step');
+const stepIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.5});
+steps.forEach(s=>stepIO.observe(s));
+
+/* ---------- modal ---------- */
+function openDemo(name){
+  document.getElementById('modalTitle').textContent=name;
+  document.getElementById('modalText').textContent='This is a preview build for '+name+'. In production this opens a full interactive walkthrough.';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeDemo(){ document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click',(e)=>{ if(e.target.id==='modalOverlay') closeDemo(); });
+
+/* ---------- toast ---------- */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastText').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+function subscribeNewsletter(){
+  const input=document.getElementById('newsletterInput');
+  if(!input.value || !input.value.includes('@')){ showToast('Enter a valid email address.'); return; }
+  showToast('Subscribed! Welcome to Cybs Tech updates.');
+  input.value='';
+}
+
+/* ---------- contact form validation ---------- */
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  let valid=true;
+  form.querySelectorAll('.form-group').forEach(g=>{ g.classList.remove('has-error'); const err=g.querySelector('.form-error'); if(err) err.textContent=''; });
+  const required=[['fullName','Full name is required.'],['email','Email is required.'],['service','Select a service.'],['description','Tell us about your project.']];
+  required.forEach(([name,msg])=>{
+    const field=form.querySelector(`[name="${name}"]`);
+    const group=field.closest('.form-group');
+    if(!field.value.trim()){ group.classList.add('has-error'); group.querySelector('.form-error').textContent=msg; valid=false; }
+  });
+  const emailField=form.querySelector('[name="email"]');
+  if(emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)){
+    const group=emailField.closest('.form-group'); group.classList.add('has-error'); group.querySelector('.form-error').textContent='Enter a valid email.'; valid=false;
+  }
+  if(!valid) return;
+  showToast("Message sent! We'll be in touch within one business day.");
+  form.reset();
+});
+</script>
+</body>
+</html>

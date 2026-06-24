@@ -1,0 +1,185 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseBet Trophy</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0b1220;
+    overflow:hidden;
+    font-family:Inter,Arial,sans-serif;
+}
+
+.trophy-wrap{
+    position:relative;
+    width:280px;
+    height:280px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:float 4s ease-in-out infinite;
+}
+
+.trophy{
+    font-size:240px;
+
+    background:linear-gradient(
+        135deg,
+        #f7e7a1 0%,
+        #e0bc53 15%,
+        #d4af37 35%,
+        #c89d24 50%,
+        #b8860b 70%,
+        #8b6508 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+
+    filter:
+        drop-shadow(0 8px 15px rgba(0,0,0,.35))
+        drop-shadow(0 0 20px rgba(212,175,55,.20));
+}
+
+.pb{
+    position:absolute;
+    top:42%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:2px;
+    text-shadow:
+        0 2px 4px rgba(0,0,0,.5),
+        0 0 10px rgba(255,255,255,.2);
+}
+
+.shine{
+    position:absolute;
+    width:60px;
+    height:260px;
+
+    background:linear-gradient(
+        to right,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+
+    transform:skewX(-25deg);
+    left:-120px;
+
+    animation:shine 4s linear infinite;
+}
+
+.glow{
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+
+    background:rgba(212,175,55,.12);
+    filter:blur(40px);
+
+    z-index:-1;
+}
+
+.sparkle{
+    position:absolute;
+    color:#f7e7a1;
+    font-size:18px;
+    animation:sparkle 2.5s ease-in-out infinite;
+}
+
+.s1{
+    top:20px;
+    left:25px;
+}
+
+.s2{
+    top:35px;
+    right:30px;
+}
+
+.s3{
+    bottom:40px;
+    left:15px;
+}
+
+.s4{
+    bottom:30px;
+    right:20px;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+@keyframes shine{
+    from{
+        left:-120px;
+    }
+    to{
+        left:320px;
+    }
+}
+
+@keyframes sparkle{
+    0%,100%{
+        opacity:.3;
+        transform:scale(.8);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="trophy-wrap">
+
+    <div class="glow"></div>
+
+    <div class="shine"></div>
+
+    <i class="fas fa-trophy trophy"></i>
+
+    <div class="pb">PB</div>
+
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✦</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">✦</div>
+
+</div>
+
+</body>
+</html>
+```
